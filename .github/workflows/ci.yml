@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  mv3-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Chrome Web Store MV3 preflight CLI
+        run: node scripts/preflight.mjs extension
+      - name: Run preflight unit tests
+        run: node --test scripts/preflight.test.mjs
