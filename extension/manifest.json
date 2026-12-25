@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "LocalFirst MV3 Starter",
+  "version": "1.0.0",
+  "description": "Minimal zero-backend Chrome Extension Manifest V3 starter with strict least-privilege permissions.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "LocalFirst MV3 Starter",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
